@@ -18,6 +18,7 @@ bitrix/modules/*
 bitrix/templates/*
 !bitrix/templates/vc-doctor/
 !bitrix/templates/vc-doctor/**
+bitrix/templates/vc-doctor/frontend/node_modules/
 
 !bitrix/wizards/
 bitrix/wizards/*

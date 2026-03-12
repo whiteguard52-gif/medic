@@ -64,7 +64,10 @@ CUtil::InitJSCore();
                         ]);	?>
                     </a>
                     <div class="vc-header__menu">
-                        <?php $APPLICATION->IncludeComponent('bitrix:menu', 'vd-main', [
+                        <?php
+                        global $USER, $APPLICATION;
+
+                        $APPLICATION->IncludeComponent('bitrix:menu', 'vd-main', [
                             'ALLOW_MULTI_SELECT' => 'N',
                             'CHILD_MENU_TYPE' => '',
                             'DELAY' => 'N',
@@ -75,7 +78,8 @@ CUtil::InitJSCore();
                             'MENU_CACHE_USE_GROUPS' => 'N',
                             'ROOT_MENU_TYPE' => 'main',
                             'USE_EXT' => 'N'
-                        ]); ?>
+                        ]);
+                        ?>
                     </div>
                     <div class="vc-header__record">
                         <a href="#record" class="vc-btn">
@@ -87,6 +91,18 @@ CUtil::InitJSCore();
                         <div class="vc-header__burger-line"></div>
                         <div class="vc-header__burger-line"></div>
                     </div>
+                </div>
+
+                <div class="vc-header__record">
+                    <?
+                    if ($USER->IsAuthorized() && (($USER->IsAdmin() || $APPLICATION->GetGroupRight('vit.doctor') >= 'W') && $APPLICATION->GetCurPage() !== '/admin/schedule/')) {
+                        ?>
+                        <a href="<?= SITE_DIR; ?>admin/schedule/" class="vc-btn vc-admin-schedule">
+                            <?= Loc::getMessage('VC_MANAGE_SCHEDULE') ?: 'Управление расписанием'; ?>
+                        </a>
+                        <?php
+                    }
+                    ?>
                 </div>
             </div>
 		</header>

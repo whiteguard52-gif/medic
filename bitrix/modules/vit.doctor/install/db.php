@@ -4,6 +4,32 @@ use Bitrix\Main\Application;
 use Bitrix\Main\Localization\Loc;
 
 $arSql = [
+    'DROP TABLE IF EXISTS `vd_schedule_week`;',
+    '
+    CREATE TABLE `vd_schedule_week` (
+    `ID` int(11) NOT NULL AUTO_INCREMENT,
+    `DOCTOR_ID` int(11) NOT NULL,
+    `ADDRESS_ID` int(11) NOT NULL,
+    `WEEKDAY` tinyint(1) NOT NULL,
+    `IS_WORKING` char(1) NOT NULL DEFAULT \'N\',
+    `TIME_FROM` varchar(8) DEFAULT NULL,
+    `TIME_TO` varchar(8) DEFAULT NULL,
+    PRIMARY KEY (`ID`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+    ',
+    'DROP TABLE IF EXISTS `vd_schedule_exception`;',
+    '
+    CREATE TABLE `vd_schedule_exception` (
+    `ID` int(11) NOT NULL AUTO_INCREMENT,
+    `DOCTOR_ID` int(11) NOT NULL,
+    `ADDRESS_ID` int(11) NOT NULL,
+    `DATE_VALUE` date NOT NULL,
+    `IS_WORKING` char(1) NOT NULL DEFAULT \'N\',
+    `TIME_FROM` varchar(8) DEFAULT NULL,
+    `TIME_TO` varchar(8) DEFAULT NULL,
+    PRIMARY KEY (`ID`)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+    ',
     'DROP TABLE IF EXISTS `vd_schedule`;',
     '
     CREATE TABLE `vd_schedule` (
