@@ -1,0 +1,187 @@
+.vc-schedule-admin-page
+    .vc-section__header
+        margin-top: 30px
+    &__error
+        margin-top: 24px
+        border-radius: 16px
+        background-color: #fff2f2
+        color: #c23d3d
+        padding: 16px 20px
+
+.vc-admin-schedule
+    width: 220px
+    float: right
+.vc-schedule-admin
+    &__container
+        align-items: flex-start
+    &__state
+        margin-top: 24px
+        border-radius: 16px
+        background-color: #f5f6fa
+        padding: 24px
+        font-size: 14px
+        line-height: 1.4
+        color: #788d98
+    &__state-error
+        font-weight: 600
+        color: #c23d3d
+    &__debug
+        margin-top: 16px
+        padding: 16px
+        border-radius: 12px
+        background-color: #ffffff
+        overflow: auto
+        white-space: pre-wrap
+        word-break: break-word
+        color: #41404d
+    &__alert
+        margin-top: 24px
+        border-radius: 16px
+        background-color: #eef8ff
+        padding: 16px 20px
+        font-size: 14px
+        font-weight: 500
+        line-height: 1.4
+        color: #0d98fc
+        &--error
+            background-color: #fff2f2
+            color: #c23d3d
+    &__select
+        width: 100%
+        height: 44px
+        border-radius: 8px
+        border: 1px solid #c6d3de
+        padding: 0 16px
+        margin-top: 12px
+        font-size: 14px
+        font-weight: 500
+        line-height: 1
+        color: #4c5053
+        background-color: var(--vc-white)
+    &__week
+        margin-top: 16px
+        display: flex
+        flex-direction: column
+        gap: 12px
+    &__week-row
+        border-radius: 12px
+        border: 1px solid #e3e9ef
+        background-color: #fdfefe
+        padding: 16px
+    &__week-day
+        font-size: 14px
+        font-weight: 600
+        line-height: 1.4
+        color: #41404d
+    &__checkbox
+        margin-top: 12px
+        display: inline-flex
+        align-items: center
+        gap: 10px
+        font-size: 14px
+        line-height: 1.4
+        color: #4c5053
+        input
+            width: 16px
+            height: 16px
+    &__time-group
+        margin-top: 12px
+        display: flex
+        align-items: center
+        gap: 8px
+        &--day
+            margin-top: 16px
+    &__time-input
+        min-width: 124px
+        height: 40px
+        border-radius: 8px
+        border: 1px solid #c6d3de
+        padding: 0 12px
+        font-size: 14px
+        line-height: 1
+        color: #4c5053
+        background-color: var(--vc-white)
+        &:disabled
+            background-color: #f5f6fa
+            color: #9aa2b3
+    &__time-separator
+        font-size: 16px
+        font-weight: 500
+        line-height: 1
+        color: #788d98
+    &__actions
+        margin-top: 16px
+        display: flex
+        align-items: center
+        gap: 16px
+        flex-wrap: wrap
+    &__link-btn
+        border: none
+        background: none
+        padding: 0
+        font-size: 14px
+        font-weight: 500
+        line-height: 1.4
+        color: var(--vc-primary)
+        cursor: pointer
+        &:disabled
+            opacity: 0.6
+            cursor: default
+    &__calendar
+        width: 100%
+    &__calendar-arrow-next
+        svg
+            transform: none !important
+    &__calendar-day--exception
+        position: relative
+        &::after
+            content: ''
+            position: absolute
+            right: 6px
+            top: 6px
+            width: 6px
+            height: 6px
+            border-radius: 50%
+            background-color: var(--vc-primary)
+    &__day-card
+        margin-top: 24px
+        border-radius: 16px
+        border: 1px solid #e3e9ef
+        background-color: #fdfefe
+        padding: 20px
+    &__day-header
+        display: flex
+        justify-content: space-between
+        gap: 16px
+        align-items: flex-start
+    &__day-title
+        font-size: 20px
+        font-weight: 600
+        line-height: 1.2
+        color: #41404d
+    &__day-subtitle
+        margin-top: 6px
+        font-size: 14px
+        line-height: 1.4
+        color: #788d98
+    &__badge
+        flex-shrink: 0
+        border-radius: 999px
+        background-color: rgba(0, 148, 245, 0.10)
+        padding: 8px 12px
+        font-size: 13px
+        font-weight: 500
+        line-height: 1
+        color: var(--vc-primary)
+    &__slots-title
+        margin-top: 24px
+        font-size: 14px
+        font-weight: 600
+        line-height: 1.4
+        color: #41404d
+    &__slots
+        grid-template-columns: repeat(6, 1fr)
+        @media(max-width: 1023px)
+            grid-template-columns: repeat(5, 1fr)
+        @media(max-width: 767px)
+            grid-template-columns: repeat(3, 1fr)

@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import Svg from './Svg'
-import arrowIcon from '../../../assets/img/calendar/arrow.svg'
 
 const Calendar = ({ availableDays, fullRecordDays, onSelectDay, selectedDay, isMobile }) => {
     const [activeMonth, setActiveMonth] = useState(null)

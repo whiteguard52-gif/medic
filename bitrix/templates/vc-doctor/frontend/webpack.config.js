@@ -57,7 +57,10 @@ module.exports = {
 				loader: 'file-loader',
 				options: {
 					name: (fullPath) => {
-						return fullPath.replace(/.*src\/img/, 'img')
+						const imageDirectory = path.resolve(__dirname, 'src/img')
+						const relativePath = path.relative(imageDirectory, fullPath).replace(/\\/g, '/')
+
+						return `img/${relativePath}`
 					},
 				},
 			},
